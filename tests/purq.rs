@@ -20,14 +20,6 @@ fn test_purq_point_update() {
 }
 
 #[test]
-fn test_purq_point_apply() {
-    let mut seg = SegTree::<Spec>::build(&vec![1, 2, 3]);
-
-    seg.point_apply(1, 5);
-    assert_eq!(seg.range_query(0, 3), 11);
-}
-
-#[test]
 fn test_purq_single_element() {
     let seg = SegTree::<Spec>::build(&vec![42]);
 

@@ -25,7 +25,7 @@ fn stress_test_rupq() {
     }
 
     for i in 0..n {
-        let v1 = seg.point_query(i);
+        let v1 = seg.get(i);
         let v2 = naive[i];
 
         assert_eq!(v1, v2, "Mismatch at index {}", i);

@@ -1,8 +1,8 @@
 use crate::spec::SegTreeSpec;
 
 pub struct SegTree<S: SegTreeSpec> {
-    size: usize,
-    data: Vec<S::Value>,
+    pub size: usize,
+    pub data: Vec<S::Value>,
 }
 
 impl<S: SegTreeSpec> SegTree<S> {
@@ -33,18 +33,6 @@ impl<S: SegTreeSpec> SegTree<S> {
     pub fn point_update(&mut self, mut idx: usize, value: S::Value) {
         idx += self.size;
         self.data[idx] = value;
-
-        while idx > 1 {
-            idx >>= 1;
-            self.data[idx] =
-                S::combine(self.data[2 * idx], self.data[2 * idx + 1]);
-        }
-    }
-
-    pub fn point_apply(&mut self, mut idx: usize, update: S::Update) {
-        idx += self.size;
-
-        self.data[idx] = S::apply(update, self.data[idx], 1);
 
         while idx > 1 {
             idx >>= 1;

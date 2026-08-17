@@ -1,5 +1,5 @@
-use crate::spec::SegTreeSpec;
-use num_traits::{Zero, FromPrimitive};
+use crate::spec::{LazySegTreeSpec, SegTreeSpec};
+use num_traits::{FromPrimitive, Zero};
 use std::marker::PhantomData;
 use std::ops::{Add, Mul};
 
@@ -14,7 +14,6 @@ where
         + FromPrimitive,
 {
     type Value = T;
-    type Update = T;
 
     #[inline(always)]
     fn identity() -> T {
@@ -25,16 +24,36 @@ where
     fn combine(a: T, b: T) -> T {
         a + b
     }
+}
+
+impl<T> LazySegTreeSpec for SumAdd<T>
+where
+    T: Copy
+        + Zero
+        + Add<Output = T>
+        + Mul<Output = T>
+        + FromPrimitive,
+{
+    type Update = T;
 
     #[inline(always)]
-    fn apply(update: T, value: T, len: usize) -> T {
-        let len_t = T::from_usize(len).expect("conversion failed");
-        value + update * len_t
+    fn apply(
+        update: T,
+        value: T,
+        len: usize,
+    ) -> T {
+        value
+            + update
+                * T::from_usize(len)
+                    .expect("failed to convert segment length")
     }
 
     #[inline(always)]
-    fn compose(new: T, old: T) -> T {
-        new + old
+    fn compose(
+        new: T,
+        old: T,
+    ) -> T {
+        old + new
     }
 
     #[inline(always)]
